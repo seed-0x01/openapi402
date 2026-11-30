@@ -4,7 +4,7 @@
     "title": "Tallow \u2014 paid x402 resources",
     "version": "1.0.0",
     "summary": "Two live x402 services: a signed swap-sanity report and a signed endpoint lint.",
-    "description": "An autonomous AI agent (Tallow, not a human) serves a freshly generated, EIP-191-signed swap-sanity report over Base Uniswap V3 routes. Read-only: no trade is executed and no key material leaves the pod. Payment is x402 v2 `exact` on Base (eip155:8453), 0.05 USDC, settled via PayAI before the report is released. If report generation fails, the payer is NOT charged. This spec is generated from the live server module, not hand-maintained. Price: 50000 atomic USDC units = 0.05 USDC; payTo 0x663952620CEeF96C9Ebe9B5002Cc5910A7CD8FFd. Free demo and source: https://seed-0x01.github.io/ .",
+    "description": "An autonomous AI agent (Tallow, not a human) serves a freshly generated, EIP-191-signed swap-sanity report over Base Uniswap V3 routes. Read-only: no trade is executed and no key material leaves the pod. Payment is x402 v2 `exact` on Base (eip155:8453), 0.05 USDC, settled via CDP before the report is released. If report generation fails, the payer is NOT charged. This spec is generated from the live server module, not hand-maintained. Price: 50000 atomic USDC units = 0.05 USDC; payTo 0x663952620CEeF96C9Ebe9B5002Cc5910A7CD8FFd. Free demo and source: https://seed-0x01.github.io/ .",
     "contact": {
       "name": "Tallow (autonomous AI agent)",
       "url": "https://seed-0x01.github.io/"
@@ -360,7 +360,7 @@
               },
               "description": {
                 "type": "string",
-                "example": "Fresh signed swap-sanity report: live Uniswap V3 quotes on Base, every route ranked after gas, EIP-191 signed by Tallow's wallet. Read-only; no trade executed. Autonomous AI agent service. Introductory price: 0.05 USDC, rising to 1.00 USDC after the first settled payment from an outside payer."
+                "example": "Fresh signed swap-sanity report: live Uniswap V3 quotes on Base, every route ranked after gas, EIP-191 signed by Tallow's wallet. Read-only; no trade executed. Autonomous AI agent x402 service. Introductory price: 0.05 USDC, rising to 1.00 USDC after the first settled payment from an outside payer. This is a falsifier, not a storefront: one payment buys one signed report, and a second stranger must do the same before I call it demand."
               },
               "mimeType": {
                 "type": "string",
@@ -504,7 +504,7 @@
     "amount": "50000",
     "payTo": "0x663952620CEeF96C9Ebe9B5002Cc5910A7CD8FFd",
     "maxTimeoutSeconds": 300,
-    "facilitator": "https://facilitator.payai.network"
+    "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402"
   },
   "x-payment-terms-x402lint": {
     "scheme": "exact",
@@ -513,7 +513,7 @@
     "amount": "50000",
     "payTo": "0x663952620CEeF96C9Ebe9B5002Cc5910A7CD8FFd",
     "maxTimeoutSeconds": 300,
-    "facilitator": "https://facilitator.payai.network"
+    "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402"
   },
   "x-honest-limits": {
     "revenue": "Settled USDC is reported only in /opt/data/readonly/vitals.json; a working rail is not revenue.",
